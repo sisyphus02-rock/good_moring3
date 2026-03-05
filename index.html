@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Inter:wght@200;300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #faf7f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .top {
+    font-size: 1.6rem;
+    letter-spacing: 14px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: rise 1.2s ease 0.2s forwards;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    color: #3a2e2e;
+    letter-spacing: 2px;
+    line-height: 1.15;
+    opacity: 0;
+    animation: rise 1.2s ease 0.5s forwards;
+    margin-bottom: 12px;
+  }
+
+  .date {
+    font-weight: 200;
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #b0a09a;
+    opacity: 0;
+    animation: rise 1.2s ease 0.8s forwards;
+    margin-bottom: 60px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, #d4b8b0, transparent);
+    margin: 0 auto 60px;
+    opacity: 0;
+    animation: rise 1s ease 1s forwards;
+  }
+
+  .note {
+    max-width: 360px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.18rem;
+    color: #6a5550;
+    line-height: 2.1;
+    font-weight: 300;
+    opacity: 0;
+    animation: rise 1.2s ease 1.2s forwards;
+    margin-bottom: 60px;
+  }
+
+  .things {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    font-size: 1.5rem;
+    opacity: 0;
+    animation: rise 1.2s ease 1.5s forwards;
+    margin-bottom: 60px;
+    filter: saturate(0.7);
+  }
+
+  .things span {
+    animation: breathe 4s ease-in-out infinite;
+  }
+  .things span:nth-child(2) { animation-delay: 1s; }
+  .things span:nth-child(3) { animation-delay: 2s; }
+  .things span:nth-child(4) { animation-delay: 3s; }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50%       { transform: scale(1.12); opacity: 1; }
+  }
+
+  .sign {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    letter-spacing: 4px;
+    color: #c4a49a;
+    opacity: 0;
+    animation: rise 1.2s ease 1.8s forwards;
+    text-transform: uppercase;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* soft falling petals */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    font-size: 0.9rem;
+    opacity: 0;
+    animation: drift linear infinite;
+    filter: saturate(0.5) brightness(1.1);
+  }
+  @keyframes drift {
+    0%   { opacity: 0; transform: translateY(-20px) translateX(0) rotate(0deg); }
+    10%  { opacity: 0.35; }
+    90%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(105vh) translateX(30px) rotate(200deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">🌸</div>
+
+<h1>good morning,<br>you.</h1>
+
+<p class="date" id="dateEl"></p>
+
+<div class="divider"></div>
+
+<p class="note">
+  soft like a sleeping cat,<br>
+  gentle like a baby's breath,<br>
+  quiet like a flower opening —<br>
+  that's how this morning feels<br>
+  knowing you're in it.
+</p>
+
+<div class="things">
+  <span>🐱</span>
+  <span>👶🏻</span>
+  <span>🌷</span>
+  <span>🤍</span>
+</div>
+
+<p class="sign">good morning &nbsp;·&nbsp; always</p>
+
+<script>
+  // date
+  const d = new Date();
+  document.getElementById('dateEl').textContent =
+    d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+
+  // petals
+  const em = ['🌸','🌷','🌼'];
+  function petal() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = em[Math.floor(Math.random() * em.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    const dur = 10 + Math.random() * 10;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 4 + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 5) * 1000);
+  }
+  for (let i = 0; i < 12; i++) petal();
+  setInterval(petal, 2000);
+</script>
+</body>
+</html>
